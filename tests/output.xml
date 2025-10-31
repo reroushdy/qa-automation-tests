@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.9.6 on darwin)" generated="2025-10-29T16:25:53.304235" rpa="false" schemaversion="5">
+<suite id="s1" name="Search Test" source="/Users/mac/Documents/qa-automation/tests/search_test.robot">
+<test id="s1-t1" name="Search For Robot Framework" line="10">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-29T16:25:53.407847" level="INFO">Opening browser 'Chrome' to base url 'https://www.google.com'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-29T16:25:53.407684" elapsed="1.422921"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>name=q</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-29T16:25:54.831021" elapsed="0.011985"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-29T16:25:54.843441" level="INFO">Typing text 'Robot Framework' into text field 'name=q'.</msg>
+<arg>name=q</arg>
+<arg>${SEARCH_TERM}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-29T16:25:54.843210" elapsed="0.095044"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-10-29T16:25:54.938737" level="INFO">Sending key(s) ('RETURN',) to name=q element.</msg>
+<msg time="2025-10-29T16:25:55.224946" level="INFO">Pressing special key RETURN to element.</msg>
+<msg time="2025-10-29T16:25:55.225093" level="INFO">Releasing special key RETURN.</msg>
+<arg>name=q</arg>
+<arg>RETURN</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-10-29T16:25:54.938450" elapsed="0.295592"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<msg time="2025-10-29T16:26:05.552962" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-10-29T16:26:05.553132" level="FAIL">Text 'Robot Framework' did not appear in 10 seconds.</msg>
+<arg>${SEARCH_TERM}</arg>
+<arg>10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="FAIL" start="2025-10-29T16:25:55.234363" elapsed="10.323044">Text 'Robot Framework' did not appear in 10 seconds.</status>
+</kw>
+<kw name="Title Should Be" owner="SeleniumLibrary">
+<arg>${SEARCH_TERM}</arg>
+<doc>Verifies that the current page title equals ``title``.</doc>
+<status status="NOT RUN" start="2025-10-29T16:26:05.557597" elapsed="0.000030"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-10-29T16:26:05.557839" elapsed="0.096032"/>
+</kw>
+<doc>Open Google, search for Robot Framework, and verify results load</doc>
+<status status="FAIL" start="2025-10-29T16:25:53.406998" elapsed="12.246994">Text 'Robot Framework' did not appear in 10 seconds.</status>
+</test>
+<status status="FAIL" start="2025-10-29T16:25:53.304936" elapsed="12.349381"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Search Test" id="s1" pass="0" fail="1" skip="0">Search Test</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

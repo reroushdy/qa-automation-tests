@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.9.6 on darwin)" generated="2025-10-30T11:08:51.099269" rpa="false" schemaversion="5">
+<suite id="s1" name="Google Search" source="/Users/mac/Documents/qa-automation/tests/google/google_search.robot">
+<kw name="Open Browser To Google" type="SETUP">
+<msg time="2025-10-30T11:08:51.217586" level="FAIL">No keyword with name 'Open Browser To Google' found. Did you try using keyword 'SeleniumLibrary.Open Browser' and forgot to use enough whitespace between keyword and arguments?</msg>
+<status status="FAIL" start="2025-10-30T11:08:51.217549" elapsed="0.000075">No keyword with name 'Open Browser To Google' found. Did you try using keyword 'SeleniumLibrary.Open Browser' and forgot to use enough whitespace between keyword and arguments?</status>
+</kw>
+<test id="s1-t1" name="Verify Google Home Page Title" line="10">
+<doc>Verify that Google homepage loads and title is correct.</doc>
+<status status="FAIL" start="2025-10-30T11:08:51.217696" elapsed="0.000246">Parent suite setup failed:
+No keyword with name 'Open Browser To Google' found. Did you try using keyword 'SeleniumLibrary.Open Browser' and forgot to use enough whitespace between keyword and arguments?</status>
+</test>
+<test id="s1-t2" name="Search For Robot Framework" line="14">
+<doc>Perform a search and confirm results contain "Robot Framework".</doc>
+<status status="FAIL" start="2025-10-30T11:08:51.218079" elapsed="0.000204">Parent suite setup failed:
+No keyword with name 'Open Browser To Google' found. Did you try using keyword 'SeleniumLibrary.Open Browser' and forgot to use enough whitespace between keyword and arguments?</status>
+</test>
+<kw name="Close Browser Session" type="TEARDOWN">
+<msg time="2025-10-30T11:08:51.219807" level="FAIL">No keyword with name 'Close Browser Session' found. Did you try using keyword 'SeleniumLibrary.Close Browser' and forgot to use enough whitespace between keyword and arguments?</msg>
+<status status="FAIL" start="2025-10-30T11:08:51.219782" elapsed="0.000050">No keyword with name 'Close Browser Session' found. Did you try using keyword 'SeleniumLibrary.Close Browser' and forgot to use enough whitespace between keyword and arguments?</status>
+</kw>
+<doc>Basic Google Search Test Suite</doc>
+<status status="FAIL" start="2025-10-30T11:08:51.100018" elapsed="0.119854">Suite setup failed:
+No keyword with name 'Open Browser To Google' found. Did you try using keyword 'SeleniumLibrary.Open Browser' and forgot to use enough whitespace between keyword and arguments?
+
+Also suite teardown failed:
+No keyword with name 'Close Browser Session' found. Did you try using keyword 'SeleniumLibrary.Close Browser' and forgot to use enough whitespace between keyword and arguments?</status>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="2" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Google Search" id="s1" pass="0" fail="2" skip="0">Google Search</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-10-30T11:08:51.111441" level="WARN">Imported resource file '/Users/mac/Documents/qa-automation/resources/browser_setup.resource' is empty.</msg>
+</errors>
+</robot>

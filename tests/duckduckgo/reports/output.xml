@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.9.6 on darwin)" generated="2025-10-31T13:30:10.072250" rpa="false" schemaversion="5">
+<suite id="s1" name="Duckduckgo Search" source="/Users/mac/Documents/qa-automation/tests/duckduckgo/duckduckgo_search.robot">
+<kw name="Open DuckDuckGo" owner="environment" type="SETUP">
+<kw name="Get Base URL" owner="environment">
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Set Variable" owner="BuiltIn">
+<arg>${QA_URL}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-31T13:30:10.186068" elapsed="0.000092"/>
+</kw>
+<msg time="2025-10-31T13:30:10.186237" level="INFO">${url} = https://duckduckgo.com</msg>
+<var>${url}</var>
+<arg>'${ENV}' == 'PROD'</arg>
+<arg>Set Variable</arg>
+<arg>${PROD_URL}</arg>
+<arg>ELSE</arg>
+<arg>Set Variable</arg>
+<arg>${QA_URL}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-10-31T13:30:10.185907" elapsed="0.000349"/>
+</kw>
+<return>
+<value>${url}</value>
+<status status="PASS" start="2025-10-31T13:30:10.186303" elapsed="0.000034"/>
+</return>
+<msg time="2025-10-31T13:30:10.186418" level="INFO">${url} = https://duckduckgo.com</msg>
+<var>${url}</var>
+<doc>Return environment-specific base URL</doc>
+<status status="PASS" start="2025-10-31T13:30:10.185520" elapsed="0.000916"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:10.186634" level="INFO">Opening browser 'chrome' to base url 'https://duckduckgo.com'.</msg>
+<arg>${url}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-31T13:30:10.186511" elapsed="1.400440"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-31T13:30:11.587137" elapsed="0.414143"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-10-31T13:30:12.001471" elapsed="0.000241"/>
+</kw>
+<status status="PASS" start="2025-10-31T13:30:10.185354" elapsed="1.816426"/>
+</kw>
+<test id="s1-t1" name="Verify Home Page Title" line="10">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:12.308455" level="INFO">${title} = DuckDuckGo - Protection. Privacy. Peace of mind.</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-10-31T13:30:12.002176" elapsed="0.306489"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>DuckDuckGo</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-31T13:30:12.309466" elapsed="0.000592"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary" type="TEARDOWN">
+<msg time="2025-10-31T13:30:12.847460" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-5.png"&gt;&lt;img src="selenium-screenshot-5.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-10-31T13:30:12.310680" elapsed="0.537206"/>
+</kw>
+<status status="PASS" start="2025-10-31T13:30:12.001841" elapsed="0.846452"/>
+</test>
+<test id="s1-t2" name="Search Multiple Terms" line="14">
+<kw name="Search For Term" owner="duckduckgo_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:12.852330" level="INFO">Typing text 'Robot Framework' into text field 'xpath=//input[@name="q"]'.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>${term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-31T13:30:12.851577" elapsed="1.116609"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:13.971655" level="INFO">Sending key(s) ('ENTER',) to xpath=//input[@name="q"] element.</msg>
+<msg time="2025-10-31T13:30:14.873964" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-10-31T13:30:14.874413" level="INFO">Releasing special key ENTER.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-10-31T13:30:13.969400" elapsed="1.220849"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${term}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-31T13:30:15.190637" elapsed="0.939197"/>
+</kw>
+<arg>Robot Framework</arg>
+<status status="PASS" start="2025-10-31T13:30:12.850851" elapsed="3.279226"/>
+</kw>
+<kw name="Search For Term" owner="duckduckgo_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:16.131325" level="INFO">Typing text 'Data Quality' into text field 'xpath=//input[@name="q"]'.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>${term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-31T13:30:16.130975" elapsed="1.019129"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:17.152900" level="INFO">Sending key(s) ('ENTER',) to xpath=//input[@name="q"] element.</msg>
+<msg time="2025-10-31T13:30:18.057225" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-10-31T13:30:18.057801" level="INFO">Releasing special key ENTER.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-10-31T13:30:17.151194" elapsed="1.358425"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${term}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-31T13:30:18.510019" elapsed="0.888511"/>
+</kw>
+<arg>Data Quality</arg>
+<status status="PASS" start="2025-10-31T13:30:16.130482" elapsed="3.268613"/>
+</kw>
+<kw name="Search For Term" owner="duckduckgo_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:19.401532" level="INFO">Typing text 'Automation Testing' into text field 'xpath=//input[@name="q"]'.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>${term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-31T13:30:19.400850" elapsed="1.003046"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-10-31T13:30:20.405250" level="INFO">Sending key(s) ('ENTER',) to xpath=//input[@name="q"] element.</msg>
+<msg time="2025-10-31T13:30:21.306751" level="INFO">Pressing special key ENTER to element.</msg>
+<msg time="2025-10-31T13:30:21.306850" level="INFO">Releasing special key ENTER.</msg>
+<arg>xpath=//input[@name="q"]</arg>
+<arg>ENTER</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-10-31T13:30:20.404425" elapsed="1.216957"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${term}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-31T13:30:21.621626" elapsed="0.849023"/>
+</kw>
+<arg>Automation Testing</arg>
+<status status="PASS" start="2025-10-31T13:30:19.399922" elapsed="3.071006"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary" type="TEARDOWN">
+<msg time="2025-10-31T13:30:23.052078" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-10-31T13:30:22.471487" elapsed="0.580869"/>
+</kw>
+<status status="PASS" start="2025-10-31T13:30:12.849298" elapsed="10.203341"/>
+</test>
+<kw name="Close Browser Session" owner="duckduckgo_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-31T13:30:23.055347" elapsed="0.380387"/>
+</kw>
+<status status="PASS" start="2025-10-31T13:30:23.054707" elapsed="0.381355"/>
+</kw>
+<doc>DuckDuckGo Search Tests (Environment-Aware)</doc>
+<status status="PASS" start="2025-10-31T13:30:10.072971" elapsed="13.363176"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Duckduckgo Search" id="s1" pass="2" fail="0" skip="0">Duckduckgo Search</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

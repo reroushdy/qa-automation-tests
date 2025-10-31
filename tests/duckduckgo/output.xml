@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.9.6 on darwin)" generated="2025-10-31T12:13:49.708423" rpa="false" schemaversion="5">
+<suite id="s1" name="Duckduckgo Search" source="/Users/mac/Documents/qa-automation/tests/duckduckgo/duckduckgo_search.robot">
+<kw name="Open DuckDuckGo" owner="duckduckgo_keywords" type="SETUP">
+<kw name="Get Base URL" owner="environment">
+<kw name="Run Keyword If" owner="BuiltIn">
+<kw name="Set Variable" owner="BuiltIn">
+<arg>${QA_URL}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-10-31T12:13:49.788413" elapsed="0.000092"/>
+</kw>
+<arg>'${ENV}' == 'PROD'</arg>
+<arg>Set Variable</arg>
+<arg>${PROD_URL}</arg>
+<arg>ELSE</arg>
+<arg>Set Variable</arg>
+<arg>${QA_URL}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-10-31T12:13:49.788261" elapsed="0.000644"/>
+</kw>
+<msg time="2025-10-31T12:13:49.788984" level="INFO">${base} = None</msg>
+<var>${base}</var>
+<doc>Return environment-specific base URL</doc>
+<status status="PASS" start="2025-10-31T12:13:49.787871" elapsed="0.001131"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-31T12:13:49.789207" level="INFO">Opening browser 'chrome' to base url 'None'.</msg>
+<arg>${base}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-31T12:13:49.789084" elapsed="0.811492"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-31T12:13:50.600774" elapsed="0.382018"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-10-31T12:13:50.982958" elapsed="0.000220"/>
+</kw>
+<status status="PASS" start="2025-10-31T12:13:49.787712" elapsed="1.195540"/>
+</kw>
+<test id="s1-t1" name="Verify Home Page Title" line="11">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-10-31T12:13:51.292428" level="INFO">${title} = </msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-10-31T12:13:50.983684" elapsed="0.309041"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<msg time="2025-10-31T12:13:51.294696" level="FAIL">'' does not contain 'DuckDuckGo'</msg>
+<arg>${title}</arg>
+<arg>DuckDuckGo</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="FAIL" start="2025-10-31T12:13:51.293793" elapsed="0.001169">'' does not contain 'DuckDuckGo'</status>
+</kw>
+<doc>Verify DuckDuckGo homepage loads correctly.</doc>
+<status status="FAIL" start="2025-10-31T12:13:50.983317" elapsed="0.312266">'' does not contain 'DuckDuckGo'</status>
+</test>
+<kw name="Close DuckDuckGo" owner="duckduckgo_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-31T12:13:51.298440" elapsed="0.371647"/>
+</kw>
+<status status="PASS" start="2025-10-31T12:13:51.297667" elapsed="0.372761"/>
+</kw>
+<doc>DuckDuckGo Search Tests (Environment-Aware)</doc>
+<status status="FAIL" start="2025-10-31T12:13:49.709507" elapsed="1.961011"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Duckduckgo Search" id="s1" pass="0" fail="1" skip="0">Duckduckgo Search</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

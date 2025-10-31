@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.9.6 on darwin)" generated="2025-10-30T12:00:57.749558" rpa="false" schemaversion="5">
+<suite id="s1" name="Google Search" source="/Users/mac/Documents/qa-automation/tests/google/google_search.robot">
+<kw name="Open Browser To DuckDuckGo" owner="browser_setup" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-10-30T12:00:57.853222" level="INFO">Opening browser 'chrome' to base url 'https://duckduckgo.com/'.</msg>
+<arg>${DUCKDUCKGO_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-10-30T12:00:57.853063" elapsed="1.358582"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.212032" elapsed="0.407133"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>0.3s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.619316" elapsed="0.000322"/>
+</kw>
+<status status="PASS" start="2025-10-30T12:00:57.852638" elapsed="1.767093"/>
+</kw>
+<test id="s1-t1" name="Verify Home Page Title" line="13">
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-10-30T12:00:59.938864" level="INFO">${title} = DuckDuckGo - Protection. Privacy. Peace of mind.</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.620246" elapsed="0.318842"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>DuckDuckGo</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.939907" elapsed="0.000931"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>✅ Title check passed for: ${OUTPUT DIR}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.941479" elapsed="0.001277"/>
+</kw>
+<doc>Verify that DuckDuckGo homepage loads correctly.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.619831" elapsed="0.323396"/>
+</test>
+<test id="s1-t2" name="Search For Given Term" line="19">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//input[@name="q"]</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.944834" elapsed="0.644808"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-10-30T12:01:00.592327" level="INFO">Typing text 'Robot Framework' into text field '//input[@name="q"]'.</msg>
+<arg>//input[@name="q"]</arg>
+<arg>${SEARCH_TERM}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-10-30T12:01:00.591067" elapsed="1.113870"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2025-10-30T12:01:01.707441" level="INFO">Sending key(s) ('RETURN',) to //input[@name="q"] element.</msg>
+<msg time="2025-10-30T12:01:02.609466" level="INFO">Pressing special key RETURN to element.</msg>
+<msg time="2025-10-30T12:01:02.609962" level="INFO">Releasing special key RETURN.</msg>
+<arg>//input[@name="q"]</arg>
+<arg>RETURN</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2025-10-30T12:01:01.706004" elapsed="1.331873"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${EXPECTED_RESULT}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-10-30T12:01:03.038172" elapsed="0.828693"/>
+</kw>
+<doc>Perform a search and confirm that the expected term appears.</doc>
+<status status="PASS" start="2025-10-30T12:00:59.943879" elapsed="3.923422"/>
+</test>
+<kw name="Close Browser Session" owner="browser_setup" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-10-30T12:01:03.868412" elapsed="0.409006"/>
+</kw>
+<status status="PASS" start="2025-10-30T12:01:03.868113" elapsed="0.409514"/>
+</kw>
+<doc>DuckDuckGo Search Test Suite (Parameterized)</doc>
+<status status="PASS" start="2025-10-30T12:00:57.750261" elapsed="6.527445"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Google Search" id="s1" pass="2" fail="0" skip="0">Google Search</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
